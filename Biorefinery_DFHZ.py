@@ -1,6 +1,4 @@
-"""
-Simulación de una biorrefinería lignocelulósica con BioSTEAM.
-Ejecuta este script en VS Code con el entorno virtual activado.
+"""Simulación de una biorrefinería lignocelulósica con BioSTEAM.
 """
 import biosteam as bst
 from biosteam import units, main_flowsheet
@@ -16,7 +14,7 @@ bst.settings.set_thermo(componentes, db='BioSTEAM')
 
 # ========== 2. DEFINIR MATERIAS PRIMAS ==========
 # Composición típica de paja de trigo (fracción másica)
-paja = bst.Stream(
+Banana = bst.Stream(
     name='Paja_Trigo',
     Water=0.10,          # 10% humedad
     Cellulose=0.35,      # 35% celulosa
@@ -48,7 +46,7 @@ S1 = units.SolidCentrifuge('S1', ins=R1-0, split={
 })
 
 # Hidrólisis enzimática (celulosa → glucosa)
-enzima = bst.Stream('Enzima_Celulasa', Enzyme=5, Water=995)
+enzima = bst.Stream('Enzima_Celulasa', Enzyme=10, Water=990)
 R2 = units.EnzymeTreatment('R2', ins=[S1-0, enzima], T=50+273.15, tau=48)
 
 # Separación final (lignina vs azúcares)
@@ -62,7 +60,7 @@ S2 = units.FilterPress('S2', ins=R2-0, split={
 # ========== 4. SIMULAR Y MOSTRAR RESULTADOS ==========
 sistema = bst.System(
     'Biorrefineria_Paja',
-    streams=[paja, agua, acido, enzima],
+    streams=[Banana, agua, acido, enzima],
     units=[R1, S1, R2, S2]
 )
 sistema.simulate()
