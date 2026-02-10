@@ -2,6 +2,10 @@
 """
 import biosteam as bst
 from biosteam import units, main_flowsheet
+import matplotlib.pyplot as plt
+import numpy as np
+import graphviz as gv
+import pandas as pd
 
 # ========== 1. CONFIGURACIÓN TERMODINÁMICA ==========
 # Definir componentes clave de la biomasa
@@ -13,9 +17,9 @@ componentes = [
 bst.settings.set_thermo(componentes, db='BioSTEAM')
 
 # ========== 2. DEFINIR MATERIAS PRIMAS ==========
-# Composición típica de paja de trigo (fracción másica)
+# Composición típica de Banana(fracción másica)
 Banana = bst.Stream(
-    name='Paja_Trigo',
+    name='Banana',
     Water=0.10,          # 10% humedad
     Cellulose=0.35,      # 35% celulosa
     Hemicellulose=0.25,  # 25% hemicelulosa
@@ -25,7 +29,7 @@ Banana = bst.Stream(
     T=25 + 273.15        # 25°C en Kelvin
 )
 
-agua = bst.Stream(name='Agua_Pretratamiento', Water=8000, T=90+273.15)  # 90°C
+agua = bst.Stream(name='Agua_Pretratamiento', Water=8000, T=121+273.15)  # 121°C
 acido = bst.Stream(name='Acido_Diluido', Water=1990, AceticAcid=10)     # 0.5% ácido
 
 # ========== 3. CONSTRUIR EL DIAGRAMA DE FLUJO ==========
@@ -59,7 +63,7 @@ S2 = units.FilterPress('S2', ins=R2-0, split={
 
 # ========== 4. SIMULAR Y MOSTRAR RESULTADOS ==========
 sistema = bst.System(
-    'Biorrefineria_Paja',
+    'Biorrefineria_Banana',
     streams=[Banana, agua, acido, enzima],
     units=[R1, S1, R2, S2]
 )
@@ -71,7 +75,7 @@ print("=" * 60)
 
 # Mostrar composición de corrientes clave
 corrientes_importantes = {
-    "1. Entrada Paja": paja,
+    "1. Entrada Banana": Banana,
     "2. Licor Pretratamiento (C5)": S1.outs[1],
     "3. Hidrolizado (C6)": R2.outs[0],
     "4. Lignina (Sólidos)": S2.outs[1]
