@@ -69,7 +69,7 @@ bst.Chemical(
 componentes = [
     'Water', 'Ethanol', 'Glucose', 'Xylose', 'AceticAcid',
     'Furfural', 'HMF', 'Cellulose', 'Hemicellulose', 'Lignin',
-    'Solids', 'CO2', 'O2', 'N2', 'CH4', 'Enzyme'
+    'CO2', 'O2', 'N2', 'CH4', 'Enzyme'
 ]
 
 # Set thermo sin db específica para usar los definidos
