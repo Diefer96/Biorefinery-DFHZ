@@ -66,8 +66,7 @@ bst.Chemical(
 )
 
 # Lista de componentes (estándares + customs)
-componentes = [
-    'Water', 'Ethanol', 'Glucose', 'Xylose', 'AceticAcid',
+componentes = ['Water', 'Ethanol', 'Glucose', 'Xylose', 'AceticAcid',
     'Furfural', 'HMF', 'Cellulose', 'Hemicellulose', 'Lignin',
     'CO2', 'O2', 'N2', 'CH4', 'Enzyme'
 ]
