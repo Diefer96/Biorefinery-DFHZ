@@ -8,16 +8,74 @@ import graphviz as gv
 import pandas as pd
 
 # ========== 1. CONFIGURACIÓN TERMODINÁMICA ==========
-# Definir componentes clave de la biomasa
+# Definir componentes personalizados (no estándares)
+# Propiedades de tutoriales BioSTEAM y literatura típica
+bst.Chemical(
+    'Cellulose',
+    formula='C6H10O5',   # Fórmula repetida
+    Hf=-975708.8,        # J/mol (calor de formación)
+    Cp=1.364,            # kJ/kg·K (capacidad calorífica)
+    rho=1540,            # kg/m³ (densidad)
+    phase='s',           # Sólido
+    default=True,        # Usa defaults para otras props (ej. viscosidad como agua)
+    search_db=False      # No buscar en db estándar
+)
+
+bst.Chemical(
+    'Hemicellulose',
+    formula='C5H8O4',    # Fórmula repetida (xilano típico)
+    Hf=-761600,          # J/mol aproximado
+    Cp=1.364,            # Similar a celulosa
+    rho=1540,
+    phase='s',
+    default=True,
+    search_db=False
+)
+
+bst.Chemical(
+    'Lignin',
+    formula='C9H10O2',   # Fórmula simplificada (unidad típica)
+    Hf=-487000,          # J/mol aproximado
+    Cp=1.4,              # kJ/kg·K aproximado
+    rho=1400,            # kg/m³
+    phase='s',
+    default=True,
+    search_db=False
+)
+
+bst.Chemical(
+    'Solids',
+    formula='SiO2',      # Ej. inorgánicos como sílice, ajusta si es ash
+    Hf=0,                # Neutro para simulación simple
+    Cp=0.8,              # Aproximado
+    rho=2000,
+    phase='s',
+    default=True,
+    search_db=False
+)
+
+bst.Chemical(
+    'Enzyme',
+    formula='C6H12O6',   # Simplificado como proteína/glucosa-like, ajusta
+    Hf=-1000000,         # Aproximado
+    Cp=1.5,
+    rho=1200,
+    phase='l',           # Líquido en solución
+    default=True,
+    search_db=False
+)
+
+# Lista de componentes (estándares + customs)
 componentes = [
     'Water', 'Ethanol', 'Glucose', 'Xylose', 'AceticAcid',
     'Furfural', 'HMF', 'Cellulose', 'Hemicellulose', 'Lignin',
     'Solids', 'CO2', 'O2', 'N2', 'CH4', 'Enzyme'
 ]
-bst.settings.set_thermo(componentes, db='BioSTEAM')
+
+# Set thermo sin db específica para usar los definidos
+bst.settings.set_thermo(componentes)  # Quita db='BioSTEAM'
 
 # ========== 2. DEFINIR MATERIAS PRIMAS ==========
-# Composición típica de Banana(fracción másica)
 Banana = bst.Stream(
     name='Banana',
     Water=0.10,          # 10% humedad
@@ -36,7 +94,7 @@ acido = bst.Stream(name='Acido_Diluido', Water=1990, AceticAcid=10)     # 0.5% �
 main_flowsheet.clear()  # Limpiar diagrama previo
 
 # Pretratamiento ácido (despolimeriza hemicelulosa)
-R1 = units.MixTank('R1', ins=[paja, agua, acido])
+R1 = units.MixTank('R1', ins=[Banana, agua, acido])
 R1.T = 160 + 273.15  # 160°C
 R1.tau = 30          # 30 minutos residencia
 
@@ -84,11 +142,11 @@ corrientes_importantes = {
 for nombre, corriente in corrientes_importantes.items():
     print(f"\n{nombre}:")
     print(f"  Flujo másico: {corriente.F_mass:.1f} kg/h")
-    if 'Glucose' in corriente.mass:
+    if 'Glucose' in corriente.imass:
         print(f"  Glucosa: {corriente.imass['Glucose']:.1f} kg/h")
-    if 'Xylose' in corriente.mass:
+    if 'Xylose' in corriente.imass:
         print(f"  Xilosa: {corriente.imass['Xylose']:.1f} kg/h")
-    if 'Lignin' in corriente.mass:
+    if 'Lignin' in corriente.imass:
         print(f"  Lignina: {corriente.imass['Lignin']:.1f} kg/h")
 
 # ========== 5. GENERAR DIAGRAMA (OPCIONAL) ==========
