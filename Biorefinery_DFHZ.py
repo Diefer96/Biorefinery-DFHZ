@@ -1,0 +1,100 @@
+"""
+Simulación de una biorrefinería lignocelulósica con BioSTEAM.
+Ejecuta este script en VS Code con el entorno virtual activado.
+"""
+import biosteam as bst
+from biosteam import units, main_flowsheet
+
+# ========== 1. CONFIGURACIÓN TERMODINÁMICA ==========
+# Definir componentes clave de la biomasa
+componentes = [
+    'Water', 'Ethanol', 'Glucose', 'Xylose', 'AceticAcid',
+    'Furfural', 'HMF', 'Cellulose', 'Hemicellulose', 'Lignin',
+    'Solids', 'CO2', 'O2', 'N2', 'CH4', 'Enzyme'
+]
+bst.settings.set_thermo(componentes, db='BioSTEAM')
+
+# ========== 2. DEFINIR MATERIAS PRIMAS ==========
+# Composición típica de paja de trigo (fracción másica)
+paja = bst.Stream(
+    name='Paja_Trigo',
+    Water=0.10,          # 10% humedad
+    Cellulose=0.35,      # 35% celulosa
+    Hemicellulose=0.25,  # 25% hemicelulosa
+    Lignin=0.20,         # 20% lignina
+    Solids=0.10,         # 10% sólidos inorgánicos
+    total_flow=10000,    # kg/h
+    T=25 + 273.15        # 25°C en Kelvin
+)
+
+agua = bst.Stream(name='Agua_Pretratamiento', Water=8000, T=90+273.15)  # 90°C
+acido = bst.Stream(name='Acido_Diluido', Water=1990, AceticAcid=10)     # 0.5% ácido
+
+# ========== 3. CONSTRUIR EL DIAGRAMA DE FLUJO ==========
+main_flowsheet.clear()  # Limpiar diagrama previo
+
+# Pretratamiento ácido (despolimeriza hemicelulosa)
+R1 = units.MixTank('R1', ins=[paja, agua, acido])
+R1.T = 160 + 273.15  # 160°C
+R1.tau = 30          # 30 minutos residencia
+
+# Separación sólido-líquido post-pretratamiento
+S1 = units.SolidCentrifuge('S1', ins=R1-0, split={
+    'Cellulose': 0.88,
+    'Hemicellulose': 0.15,  # La mayoría se hidrolizó
+    'Lignin': 0.85,
+    'AceticAcid': 0.05,
+    'Water': 0.40
+})
+
+# Hidrólisis enzimática (celulosa → glucosa)
+enzima = bst.Stream('Enzima_Celulasa', Enzyme=5, Water=995)
+R2 = units.EnzymeTreatment('R2', ins=[S1-0, enzima], T=50+273.15, tau=48)
+
+# Separación final (lignina vs azúcares)
+S2 = units.FilterPress('S2', ins=R2-0, split={
+    'Lignin': 0.97,
+    'Solids': 0.99,
+    'Glucose': 0.02,
+    'Water': 0.10
+})
+
+# ========== 4. SIMULAR Y MOSTRAR RESULTADOS ==========
+sistema = bst.System(
+    'Biorrefineria_Paja',
+    streams=[paja, agua, acido, enzima],
+    units=[R1, S1, R2, S2]
+)
+sistema.simulate()
+
+print("=" * 60)
+print("BIORREFINERÍA LIGNOCELULÓSICA - RESULTADOS")
+print("=" * 60)
+
+# Mostrar composición de corrientes clave
+corrientes_importantes = {
+    "1. Entrada Paja": paja,
+    "2. Licor Pretratamiento (C5)": S1.outs[1],
+    "3. Hidrolizado (C6)": R2.outs[0],
+    "4. Lignina (Sólidos)": S2.outs[1]
+}
+
+for nombre, corriente in corrientes_importantes.items():
+    print(f"\n{nombre}:")
+    print(f"  Flujo másico: {corriente.F_mass:.1f} kg/h")
+    if 'Glucose' in corriente.mass:
+        print(f"  Glucosa: {corriente.imass['Glucose']:.1f} kg/h")
+    if 'Xylose' in corriente.mass:
+        print(f"  Xilosa: {corriente.imass['Xylose']:.1f} kg/h")
+    if 'Lignin' in corriente.mass:
+        print(f"  Lignina: {corriente.imass['Lignin']:.1f} kg/h")
+
+# ========== 5. GENERAR DIAGRAMA (OPCIONAL) ==========
+try:
+    diagrama = sistema.diagram()
+    diagrama.save('biorrefineria_esquema.png', dpi=300)
+    print("\n✓ Diagrama guardado como 'biorrefineria_esquema.png'")
+except Exception as e:
+    print(f"\n⚠ Diagrama no generado (Graphviz no instalado): {e}")
+
+print("\n✅ Simulación completada. Revisa resultados arriba.")
