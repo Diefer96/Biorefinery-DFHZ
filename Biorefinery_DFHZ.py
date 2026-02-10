@@ -1,5 +1,11 @@
 """Simulación de una biorrefinería lignocelulósica con BioSTEAM.
 """
+# Modelo simplificado de una biorreinfinería que procesa residuos de banana y cacao
+# Librería para la simulación: BioSTEAM (https://biosteam.readthedocs.io/)
+# Autor: Diego Fernando Hinojosa Zambrano
+# Correo: diefer9603@gmail.com
+# Celular: +57 311 619 9834
+
 import biosteam as bst
 from biosteam import units, main_flowsheet
 import matplotlib.pyplot as plt
