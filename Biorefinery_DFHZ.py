@@ -56,11 +56,13 @@ bst.Chemical(
 
 bst.Chemical(
     'Enzyme',
-    formula='C6H12O6',   # Simplificado como proteína/glucosa-like, ajusta
-    Hf=-1000000,         # Aproximado
+    formula='C6H12O6',
+    Hf=-1000000,
     Cp=1.5,
     rho=1200,
-    phase='l',           # Líquido en solución
+    Tb=800,       # dummy
+    Tc=1000,      # dummy
+    phase='l',
     default=True,
     search_db=False
 )
@@ -68,8 +70,7 @@ bst.Chemical(
 # Lista de componentes (estándares + customs)
 componentes = ['Water', 'Ethanol', 'Glucose', 'Xylose', 'AceticAcid',
     'Furfural', 'HMF', 'Cellulose', 'Hemicellulose', 'Lignin',
-    'CO2', 'O2', 'N2', 'CH4', 'Enzyme'
-]
+    'CO2', 'O2', 'N2', 'CH4', 'Enzyme']
 
 # Set thermo sin db específica para usar los definidos
 bst.settings.set_thermo(componentes)  # Quita db='BioSTEAM'
