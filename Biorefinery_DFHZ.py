@@ -19,8 +19,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 import graphviz as gv
 import pandas as pd
+print(bst.__version__)
+
 #bst.settings.set_flow_units('kg/hr')  # Flujo másico (default kg/hr; opciones: g/hr, lb/hr, etc.)
-bst.settings.set_temperature_units('C')  # Temperatura (default K; opciones: C, F)
+#bst.settings.set_temperature_units('C')  # Temperatura (default K; opciones: C, F)
 #bst.settings.set_pressure_units('bar')  # Presión (default Pa; opciones: atm, bar, kPa)
 #bst.settings.set_power_units('kW')  # Potencia (default kW)
 #bst.settings.set_heat_units('kJ/hr')  # Calor (default kJ/hr)
