@@ -7,16 +7,47 @@
 # Celular: +57 311 619 9834
 
 import biosteam as bst
-from biosteam import units, main_flowsheet
+from biosteam import units
+from biosteam import settings
+from biosteam import main_flowsheet
+import biorefineries as bf
+from biorefineries import cellulosic
 import matplotlib.pyplot as plt
 import numpy as np
 import graphviz as gv
 import pandas as pd
 
-# ========== 1. CONFIGURACIÓN TERMODINÁMICA ==========
-# Definir componentes personalizados (no estándares)
-# Propiedades de tutoriales BioSTEAM y literatura típica
-bst.Chemical(
+# Empecemos por lo basico 
+
+# Configura el entorno termodinámico (químicos típicos para biomasa lignocelulósica)
+bst.settings.set_thermo(['Water', 'Ethanol', 'Glucose', 'Xylose', 'Sucrose'])
+feed = bst.Stream(Water=50, Ethanol=20, Glucose = 5, Xylose = 5, Sucrose = 5)
+feed.show()
+feed.price = 0.15 # USD/kg
+feed.cost # USD/hr
+settings.CEPCI = 603.1 # To year 2018
+""" # Crea el sistema completo de etanol celulósico (basado en NREL cornstover)
+system = cellulosic.create_cellulosic_ethanol_system()
+
+# Identifica la corriente de alimentación (biomasa lignocelulósica, como cornstover)
+feedstock = [s for s in system.feeds if 'cornstover' in s.ID or 'feedstock' in s.ID][0]  # Ajusta según el ID exacto (ver system.feeds)
+
+# Establece el flujo de 100 kg/h (asumiendo biomasa húmeda; ajusta composición si es seca)
+feedstock.set_flow(100, 'kg/hr', composition={'Cellulose': 0.35, 'Hemicellulose': 0.25, 'Lignin': 0.20, 'Water': 0.15, 'Ash': 0.05})  # Ejemplo de composición típica
+
+# Simula el sistema
+system.simulate()
+
+# Muestra resultados clave (ej. producción de etanol)
+ethanol_product = [s for s in system.products if 'ethanol' in s.ID][0]
+print(f"Producción de etanol: {ethanol_product.F_mass} kg/h")
+system.diagram()  # Genera un diagrama de flujo
+
+# Para análisis económico
+tea = cellulosic.create_cellulosic_ethanol_tea(system)
+print(f"Costo mínimo de venta de etanol: {tea.solve_price(ethanol_product)} USD/kg") """
+
+""" bst.Chemical(
     'Cellulose',
     formula='C6H10O5',   # Fórmula repetida
     Hf=-975708.8,        # J/mol (calor de formación)
@@ -163,4 +194,4 @@ try:
 except Exception as e:
     print(f"\n⚠ Diagrama no generado (Graphviz no instalado): {e}")
 
-print("\n✅ Simulación completada. Revisa resultados arriba.")
+print("\n✅ Simulación completada. Revisa resultados arriba.") """
