@@ -19,7 +19,8 @@ import graphviz as gv
 import pandas as pd
 
 # Empecemos por lo basico 
-print(tmo.Chemical.IDs)
+water = tmo.Chemical('Water')
+print(water)
 # Configura el entorno termodinámico (químicos típicos para biomasa lignocelulósica)
 """ bst.settings.set_thermo(['Water', 'Ethanol', 'Glucose', 'Xylose', 'Sucrose'])
 feed = bst.Stream(Water=50, Ethanol=20, Glucose = 5, Xylose = 5, Sucrose = 5)
