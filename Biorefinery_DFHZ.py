@@ -19,11 +19,30 @@ import matplotlib.pyplot as plt
 import numpy as np
 import graphviz as gv
 import pandas as pd
-
+#bst.settings.set_flow_units('kg/hr')  # Flujo másico (default kg/hr; opciones: g/hr, lb/hr, etc.)
+bst.settings.set_temperature_units('C')  # Temperatura (default K; opciones: C, F)
+#bst.settings.set_pressure_units('bar')  # Presión (default Pa; opciones: atm, bar, kPa)
+#bst.settings.set_power_units('kW')  # Potencia (default kW)
+#bst.settings.set_heat_units('kJ/hr')  # Calor (default kJ/hr)
 # Empecemos por lo basico 
 water = tmo.Chemical('Water')
 print(water)
-# Configura el entorno termodinámico (químicos típicos para biomasa lignocelulósica)
+try:
+    compound = tmo.Chemical('Glucose')  # Busca por nombre
+    print(compound)  # Detalles
+except ValueError:
+    print("No encontrado; considera agregar manualmente.")
+# Como se agrega los nuevos compuestos
+""" new_chemical = tmo.Chemical(
+    'MyCompound',  # ID único
+    formula='C6H12O6',  # Fórmula (o MW=180.156)
+    phase='s',  # Fase default: s=sólido, l=líquido, g=gas
+    Tb=450,  # Punto ebullición (K)
+    Tm=300,  # Punto fusión (K)
+    Hf=-910000,  # Entalpía formación (kJ/mol)
+    Tc=700, Pc=5000000, omega=0.5,  # Críticas
+    Cn=tmo.Cn(Cn0=100, Cn1=0.5)  # Calor específico (función de T)
+) """
 """ bst.settings.set_thermo(['Water', 'Ethanol', 'Glucose', 'Xylose', 'Sucrose'])
 feed = bst.Stream(Water=50, Ethanol=20, Glucose = 5, Xylose = 5, Sucrose = 5)
 feed.show()
