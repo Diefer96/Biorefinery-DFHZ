@@ -11,6 +11,7 @@ from biosteam import units
 from biosteam import settings
 from biosteam import main_flowsheet
 import biorefineries as bf
+import thermosteam as tmo
 from biorefineries import cellulosic
 import matplotlib.pyplot as plt
 import numpy as np
@@ -18,14 +19,14 @@ import graphviz as gv
 import pandas as pd
 
 # Empecemos por lo basico 
-
+print(tmo.Chemical.IDs)
 # Configura el entorno termodinámico (químicos típicos para biomasa lignocelulósica)
-bst.settings.set_thermo(['Water', 'Ethanol', 'Glucose', 'Xylose', 'Sucrose'])
+""" bst.settings.set_thermo(['Water', 'Ethanol', 'Glucose', 'Xylose', 'Sucrose'])
 feed = bst.Stream(Water=50, Ethanol=20, Glucose = 5, Xylose = 5, Sucrose = 5)
 feed.show()
 feed.price = 0.15 # USD/kg
 feed.cost # USD/hr
-settings.CEPCI = 603.1 # To year 2018
+settings.CEPCI = 603.1 # To year 2018 """
 """ # Crea el sistema completo de etanol celulósico (basado en NREL cornstover)
 system = cellulosic.create_cellulosic_ethanol_system()
 
