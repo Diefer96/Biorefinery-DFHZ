@@ -14,26 +14,24 @@ from biosteam import settings
 from biosteam import main_flowsheet
 import biorefineries as bf
 import thermosteam as tmo
-from biorefineries import cellulosic
 import matplotlib.pyplot as plt
 import numpy as np
-import graphviz as gv
 import pandas as pd
-print(bst.__version__)
 
-#bst.settings.set_flow_units('kg/hr')  # Flujo másico (default kg/hr; opciones: g/hr, lb/hr, etc.)
-#bst.settings.set_temperature_units('C')  # Temperatura (default K; opciones: C, F)
-#bst.settings.set_pressure_units('bar')  # Presión (default Pa; opciones: atm, bar, kPa)
-#bst.settings.set_power_units('kW')  # Potencia (default kW)
-#bst.settings.set_heat_units('kJ/hr')  # Calor (default kJ/hr)
-# Empecemos por lo basico 
-water = tmo.Chemical('Water')
+# Configurar unidades de visualización (NO settings, es preferences)
+bst.preferences.update(flow='kg/hr', T='degC', P='bar')
+
+print(f"BioSTEAM versión: {bst.__version__}")
+
+# Empecemos por lo básico
+water = tmo.Chemical('Water')   # ¡Ojo: Chemical con C mayúscula!
 print(water)
+
 try:
-    compound = tmo.Chemical('Glucose')  # Busca por nombre
-    print(compound)  # Detalles
+    compound = tmo.Chemical('Glucose')
+    print(compound)
 except ValueError:
-    print("No encontrado; considera agregar manualmente.")
+    print("Glucose no encontrado; considera agregarlo manualmente.")
 # Como se agrega los nuevos compuestos
 """ new_chemical = tmo.Chemical(
     'MyCompound',  # ID único
