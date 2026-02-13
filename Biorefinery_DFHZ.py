@@ -19,7 +19,7 @@ print(f"BioSTEAM versión: {bst.__version__}")
 class Compuesto:
     pass  # En Python 3, los paréntesis son opcionales
 
-# Crear una instancia
+# se crea la instancia
 d = Compuesto()
 
 # Ahora sí puedes asignar atributos
