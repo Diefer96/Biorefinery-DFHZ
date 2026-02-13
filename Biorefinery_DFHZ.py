@@ -27,8 +27,12 @@ d.water = tmo.Chemical('Water')
 d.Glucose = tmo.Chemical('Glucose')
 d.Ethanol = tmo.Chemical('Ethanol')
 d.Xylose = tmo.Chemical('Xylose')
-
-# Acceder a los datos
-print(d.water.MW)  # Masa molar del agua
+d.AceticAcid = tmo.Chemical('AceticAcid')
 
 
+
+bst.nbtutorial() # Light-mode html diagrams and filter warnings
+settings.set_thermo(['Water', 'Methanol'])
+feed1 = bst.Stream(Water=50, Methanol=20)
+feed1.price = 0.15 # USD/kg  # Valores de costo de la alimentación de feed1
+ 
