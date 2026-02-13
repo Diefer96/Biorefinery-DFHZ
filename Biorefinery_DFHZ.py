@@ -35,4 +35,13 @@ bst.nbtutorial() # Light-mode html diagrams and filter warnings
 settings.set_thermo(['Water', 'Methanol'])
 feed1 = bst.Stream(Water=50, Methanol=20)
 feed1.price = 0.15 # USD/kg  # Valores de costo de la alimentación de feed1
- 
+settings.CEPCI = 815 # CEPCI para el año 2025 valor estimado de IA
+settings.electricity_price = 0.12 # USD/kWh  # Precio de la electricidad (Consultarlo para el año 2025)
+cooling_water = settings.get_cooling_agent('cooling_water')
+cooling_water.show() # A UtilityAgent
+chilled_water = settings.get_cooling_agent('chilled_water')
+chilled_water.show() # A UtilityAgent
+# se crea una unidad de flash para separar el agua del metanol
+
+F1 = bst.Flash('F1', ins=feed, V=0.1, P=101325)
+F1.show()
