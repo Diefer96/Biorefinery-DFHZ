@@ -1,0 +1,5 @@
+venv_bioref/
+venv_bioref_312/
+__pycache__/
+*.pyc
+.vscode/
